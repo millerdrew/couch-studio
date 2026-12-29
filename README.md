@@ -5,8 +5,6 @@ Plug in a guitar with a Rocksmith Real Tone cable, or sing into a USB microphone
 
 ![The Tracks page](docs/couch-studio.png)
 
-*The Tracks page, drawn on a PC with made-up waveforms.*
-
 ## Features
 
 - Four tracks per take, with live waveforms, skipping, zoom, volume and mute
@@ -28,15 +26,24 @@ Plug in a guitar with a Rocksmith Real Tone cable, or sing into a USB microphone
 
 This project does not jailbreak a console, and has nothing to do with running or copying games.
 
-## Build and install
+## Install
+
+1. Download `CouchStudio-1.04.pkg` from the [latest release](https://github.com/millerdrew/couch-studio/releases/latest).
+2. Copy it to `/data/pkg` on the PS4 over FTP, or to an exFAT USB stick.
+3. With GoldHEN running, install it from Settings > Debug Settings > Package Installer.
+4. Turn the volume down, then open **Couch Studio**.
+
+To update, install the new version the same way. If the PS4 says it is already installed, delete the app first. Your takes
+are kept separately in `/data/couch-recorder`.
+
+## Build it yourself
 
 On Ubuntu (x86_64, WSL2 is fine), with `g++`, `python3` and `curl`:
 
     ./build.sh 5
 
 The first run downloads the open-source OpenOrbis toolchain into `.tools/`; no root needed. The result is
-`dist/IV0000-CRCD00005_00-COUCHSTUDIO00001.pkg`. Copy it to `/data/pkg` on the PS4 over FTP, or to a USB stick, and
-install it with GoldHEN's Package Installer.
+`dist/IV0000-CRCD00005_00-COUCHSTUDIO00001.pkg`.
 
 ## Controls
 
@@ -62,6 +69,8 @@ Takes are ordinary WAV files in `/data/couch-recorder/takes/`. Exports go to a U
 - Export to a USB stick has not been tried on a console yet. Export to `/data` works.
 - The microphone records at 16 kHz, so nothing above 8 kHz: the PS4's cleaner modes lose sound with this one.
 - No undo: a deleted track is gone.
+
+See the [roadmap](ROADMAP.md) for what is planned.
 
 **Use it at your own risk.** It runs as a normal app and does not change system files, but it comes with no warranty.
 Start with the volume down.

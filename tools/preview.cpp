@@ -86,7 +86,7 @@ int main(int argc, char** argv) {
     if (atoi(argv[1]) == 5) {
         studio::Ui u;
         u.take = "Take 012"; u.timer = "0:35.2"; u.light = 1; u.inDb = -17; u.outDb = -8; u.statusOk = true; u.row = 1;
-        u.status = "PREVIEW ONLY  Live. Delay inside the PS4 about 12 ms"; u.counters = "Underruns 0  Late 0  Gaps 0  Disk 0";
+        u.status = "Live. Delay inside the PS4 about 12 ms"; u.counters = "Underruns 0  Late 0  Gaps 0  Disk 0";
         u.message = "Recording Take 012, track 3 from 0:20"; u.help[0] = "SQUARE: stop    X: stop"; u.help[1] = "LEFT/RIGHT: volume    TRIANGLE: mute track    CIRCLE: delete track";
         u.inputName = "Microphone"; u.zoomName = "Whole take"; u.input = "Mic"; u.viewTo = 84 * 48000; u.playhead = 35 * 48000;
         const char* names[] = {"1  Clean", "2  High gain", "Track 3", "Track 4"}; const char* vals[] = {"+0 dB", "MUTED", "recording", "empty"};
