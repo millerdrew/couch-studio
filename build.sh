@@ -20,7 +20,7 @@ export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1   # PkgTool otherwise needs libic
 T="$OO_PS4_TOOLCHAIN"
 if [ "$(uname -s)" = Darwin ]; then
   BIN="$T/bin/macos"; FSELF="$BIN/create-fself-macos"
-  llvm() { local t=$1; shift; case $t in ld.lld) /opt/homebrew/opt/lld/bin/ld.lld "$@" ;; *) "/opt/homebrew/opt/llvm/bin/$t" "$@" ;; esac; }
+  llvm() { local t=$1; shift; "/opt/homebrew/opt/llvm@18/bin/$t" "$@"; }   # the toolchain is made for LLVM 18
   pkgtool() { "$BIN/PkgTool.Core" "$@"; }
   nm() { llvm llvm-nm "$@"; }
   sha256sum() { shasum -a 256 "$@"; }

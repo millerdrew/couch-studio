@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the build tools into .tools/ (no root needed). Ubuntu x86_64, or macOS with Homebrew (llvm, lld) and Rosetta.
+# Installs the build tools into .tools/ (no root needed). Ubuntu x86_64, or macOS with Homebrew (llvm@18) and Rosetta.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; TOOLS="$ROOT/.tools"
 VER=v0.5.4; SHA=3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526
@@ -11,9 +11,9 @@ if [ ! -f "$TOOLS/openorbis/OpenOrbis/PS4Toolchain/link.x" ]; then
   tar xzf "$TOOLS/dl/oo.tar.gz" -C "$TOOLS/openorbis"
 fi
 if [ "$(uname -s)" = Darwin ]; then
-  # Homebrew's clang and lld cross-compile for the PS4; the toolchain's own macOS tools are x86_64 and run under Rosetta.
-  for f in /opt/homebrew/opt/llvm/bin/clang++ /opt/homebrew/opt/lld/bin/ld.lld; do
-    [ -x "$f" ] || { echo "Missing $f: run  brew install llvm lld" >&2; exit 1; }
+  # Homebrew's clang and lld 18 (as on Ubuntu) cross-compile for the PS4; the toolchain's own macOS tools are x86_64 and run under Rosetta.
+  for f in /opt/homebrew/opt/llvm@18/bin/clang++ /opt/homebrew/opt/llvm@18/bin/ld.lld; do
+    [ -x "$f" ] || { echo "Missing $f: run  brew install llvm@18" >&2; exit 1; }
   done
   arch -x86_64 /usr/bin/true 2>/dev/null || { echo "Rosetta is needed: softwareupdate --install-rosetta" >&2; exit 1; }
   exit 0
