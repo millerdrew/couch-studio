@@ -2,6 +2,8 @@
 # Tests Couch Studio's buttons, with memory checks and with thread checks, side by side.
 set -euo pipefail
 cd "$(dirname "$0")/.."; O=build/tests; mkdir -p "$O"
+# macOS has no timeout(1): perl's alarm does the same job.
+command -v timeout >/dev/null || timeout() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 C="g++ -std=c++17 -O1 -g -Wall tests/test_studio.cpp src/recorder/session.cpp src/recorder/takes.cpp src/recorder/waves.cpp src/phase5/app.cpp src/dsp/amp.cpp src/dsp/ir_loader.cpp src/common/monitor.cpp src/common/capture.cpp src/common/log.cpp -lpthread"
 $C -fsanitize=address,undefined -o "$O/studio-memory" & a=$!
 $C -fsanitize=thread -o "$O/studio-threads" & b=$!

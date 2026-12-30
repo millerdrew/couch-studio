@@ -17,9 +17,18 @@ CONTENT_ID="IV0000-${TITLE_ID}_00-${LABEL}"
 R="$ROOT/.tools/root/usr/lib"
 export OO_PS4_TOOLCHAIN="$ROOT/.tools/openorbis/OpenOrbis/PS4Toolchain"
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1   # PkgTool otherwise needs libicu
-T="$OO_PS4_TOOLCHAIN"; BIN="$T/bin/linux"
-llvm() { local t=$1; shift; LD_LIBRARY_PATH="$R/x86_64-linux-gnu:$R/llvm-18/lib" "$R/llvm-18/bin/$t" "$@"; }
-pkgtool() { LD_LIBRARY_PATH="$ROOT/.tools/ssl11/usr/lib/x86_64-linux-gnu" "$BIN/PkgTool.Core" "$@"; }
+T="$OO_PS4_TOOLCHAIN"
+if [ "$(uname -s)" = Darwin ]; then
+  BIN="$T/bin/macos"; FSELF="$BIN/create-fself-macos"
+  llvm() { local t=$1; shift; case $t in ld.lld) /opt/homebrew/opt/lld/bin/ld.lld "$@" ;; *) "/opt/homebrew/opt/llvm/bin/$t" "$@" ;; esac; }
+  pkgtool() { "$BIN/PkgTool.Core" "$@"; }
+  nm() { llvm llvm-nm "$@"; }
+  sha256sum() { shasum -a 256 "$@"; }
+else
+  BIN="$T/bin/linux"; FSELF="$BIN/create-fself"
+  llvm() { local t=$1; shift; LD_LIBRARY_PATH="$R/x86_64-linux-gnu:$R/llvm-18/lib" "$R/llvm-18/bin/$t" "$@"; }
+  pkgtool() { LD_LIBRARY_PATH="$ROOT/.tools/ssl11/usr/lib/x86_64-linux-gnu" "$BIN/PkgTool.Core" "$@"; }
+fi
 
 B="$ROOT/build/phase$PHASE"; P="$B/pkg"
 rm -rf "$B"; mkdir -p "$P/sce_sys/about" "$P/sce_module" "$P/assets/fonts" dist
@@ -37,7 +46,7 @@ llvm ld.lld -m elf_x86_64 -pie --script "$T/link.x" --eh-frame-hdr -L"$T/lib" "$
 if nm "$B/capture.o" | grep -q clock_gettime || ! nm "$B/capture.o" | grep -q sceKernelGetProcessTime; then
   echo "capture.o uses the wrong clock" >&2; exit 1
 fi
-"$BIN/create-fself" -in="$B/app.elf" -out="$B/app.oelf" --eboot "$P/eboot.bin" --paid 0x3800000000000011
+"$FSELF" -in="$B/app.elf" -out="$B/app.oelf" --eboot "$P/eboot.bin" --paid 0x3800000000000011
 
 g++ -O2 -std=c++17 -o "$B/preview" tools/preview.cpp src/common/canvas.cpp -lpthread
 "$B/preview" "$PHASE" assets/fonts/Gontserrat-Regular.ttf "$P/sce_sys/icon0.png" "$B/screen-preview.png"
